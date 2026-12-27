@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pos-postgres
+    environment:
+      POSTGRES_DB: posdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pos_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pos_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d posdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend-pos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pos-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/posdb
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: pos_dev_password
+      POS_JWT_SECRET: "${POS_JWT_SECRET:-change-this-jwt-secret-for-production-use-2026}"
+      POS_SEED_SAMPLE_DATA: "true"
+
+volumes:
+  pos_pg_data:

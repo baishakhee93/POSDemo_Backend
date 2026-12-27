@@ -1,0 +1,9 @@
+target/
+uploads/
+!.mvn/wrapper/maven-wrapper.properties
+*.log
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

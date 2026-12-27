@@ -1,0 +1,11 @@
+{
+  "name": "pos-marketplace-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-portal web frontend for Multi-Store POS & Marketplace Spring Boot Backend",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
